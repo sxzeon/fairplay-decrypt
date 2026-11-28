@@ -1,0 +1,27 @@
+name: Build Mach-O Binary
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Mach-O Binary via Make
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          python3 -m venv .venv
+          . .venv/bin/activate
+          python -m pip install -r requirements.txt
+          cd credential-retrieval
+          make
+
+      - name: Upload Mach-O Binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-output
+          path: credential-retrieval/  # (주의) 실제 바이너리가 생성되는 파일이나 폴더 경로로 지정
