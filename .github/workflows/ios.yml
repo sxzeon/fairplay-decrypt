@@ -23,5 +23,5 @@ jobs:
       - name: Upload Mach-O Binary
         uses: actions/upload-artifact@v4
         with:
-          name: build-output
-          path: credential-retrieval/  # (주의) 실제 바이너리가 생성되는 파일이나 폴더 경로로 지정
+          name: fairplay_decrypt_compiled
+          path: .  # (주의) 실제 바이너리가 생성되는 파일이나 폴더 경로로 지정
